@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+board:
+  name: tl3506_minievm
+  full_name: TL3506-MiniEVM
+  vendor: tronlong
+  socs:
+    - name: rk3506
+      variants:
+        - name: smp
+          cpucluster: a7

@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+identifier: tl3506_minievm/rk3506/a7/smp
+name: Tronlong TL3506-MiniEVM Cortex-A7 SMP
+type: mcu
+arch: arm
+toolchain:
+  - zephyr
+  - cross-compile
+ram: 3040
+supported:
+  - smp
