@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
 # SPDX-License-Identifier: Apache-2.0
 
-if BOARD_TL3506_MINIEVM && SMP
+if BOARD_TL3506_MINIEVM_RK3506_A7_SMP && SMP
 
 config MP_MAX_NUM_CPUS
 	default 3

@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+identifier: tl3506_minievm/rk3506/m0
+name: Tronlong TL3506-MiniEVM Cortex-M0
+type: mcu
+arch: arm
+toolchain:
+  - zephyr
+  - cross-compile
+ram: 32

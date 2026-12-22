@@ -8,7 +8,7 @@ Overview
 
 The `Tronlong TL3506-MiniEVM <https://www.tronlong.com/productinfo173.html>`_
 uses a SOM-TL3506 module with a Rockchip RK3506J. Zephyr runs on the
-three Cortex-A7 cores in SMP mode.
+three Cortex-A7 cores in SMP mode or on the Cortex-M0.
 
 Hardware
 ********
@@ -27,6 +27,9 @@ Programming and Debugging
 
 .. zephyr:board-supported-runners::
 
+Cortex-A7
+=========
+
 The vendor firmware initializes DDR, clocks and pin multiplexing.
 OP-TEE provides PSCI over SMC to start the two secondary cores.
 Zephyr uses 3040 KiB of DDR from 0x00108000 up to, but excluding,
@@ -38,8 +41,8 @@ data intact. Zephyr takes over all three A7 cores from U-Boot.
    :board: tl3506_minievm/rk3506/a7/smp
    :goals: build
 
-Booting from microSD
-====================
+Booting the A7 cores from microSD
+---------------------------------
 
 Use U-Boot's mkimage to wrap the binary as an uncompressed Arm kernel.
 The load address is fixed, but the entry point depends on the build.
@@ -69,8 +72,8 @@ If the voltage selection fails, run ``mmc dev 1`` and retry the load
 on ``0:1``. Only run ``bootm`` after a successful load. The vendor
 ``go`` command forces Thumb state and cannot enter this Arm image.
 
-Booting from SPI NAND
-=====================
+Booting the A7 cores from SPI NAND
+----------------------------------
 
 The vendor U-Boot can also load a Rockchip FIT from the boot partition
 with ``boot_fit``. Use the board's firmware packaging tools and retain
@@ -90,3 +93,29 @@ The default build prints messages similar to the following:
 
 There is no Zephyr flash runner. Storage access in these examples
 is provided by U-Boot. The eMMC variant has not been tested.
+
+Cortex-M0
+=========
+
+The Cortex-M0 can run Zephyr while Linux runs on all three Cortex-A7
+cores. The tested Linux firmware supplies a 187.5 MHz core clock. SysTick
+uses this clock. The M0 has 32 NVIC interrupt inputs with two priority
+bits and no vector table offset register.
+
+.. zephyr-app-commands::
+   :zephyr-app: samples/hello_world
+   :board: tl3506_minievm/rk3506/m0
+   :goals: build
+
+The M0 requires a separate firmware loader on the application processor.
+With the M0 held in reset, the loader must copy zephyr.bin to the 32 KiB
+of system SRAM starting at 0xfff84000, then request the Rockchip firmware
+to map those banks to address zero for the M0. Enable the M0 clock and
+release reset only after the vector table is in place. The tested firmware
+keeps the SRAM mapped to the M0 after a core reset. Reboot the board before
+loading a different image.
+
+The default console writes to ``ram_console_buf`` in M0 memory. UART0
+belongs to Linux and the UART4 pins used by the vendor MCU example are
+assigned to the display on the tested board. To observe output, inspect
+the buffer from the M0 side or forward it to Linux from an application.

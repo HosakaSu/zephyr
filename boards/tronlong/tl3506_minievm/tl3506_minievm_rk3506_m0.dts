@@ -1,0 +1,21 @@
+/*
+ * SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/dts-v1/;
+
+#include <rockchip/rk3506-m0.dtsi>
+
+/ {
+	compatible = "tronlong,tl3506-minievm", "rockchip,rk3506";
+	model = "Tronlong TL3506-MiniEVM";
+
+	chosen {
+		zephyr,sram = &sram0;
+	};
+};
+
+&cpu0 {
+	clock-frequency = <187500000>;
+};
