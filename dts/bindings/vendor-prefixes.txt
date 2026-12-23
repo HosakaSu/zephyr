@@ -772,6 +772,7 @@ tq	TQ-Systems GmbH
 trasna	Trasna
 trenz	Trenz Electronic
 tronfy	Tronfy
+tronlong	Guangzhou Tronlong Electronic Technology Co., Ltd.
 tronsmart	Tronsmart
 truly	Truly Semiconductors Limited
 tsd	Theobroma Systems Design und Consulting GmbH
