@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+board:
+  name: tl3562_minievm
+  full_name: Tronlong TL3562-MiniEVM
+  vendor: tronlong
+  socs:
+    - name: rk3562

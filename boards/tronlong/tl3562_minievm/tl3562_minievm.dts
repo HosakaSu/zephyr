@@ -1,0 +1,33 @@
+/*
+ * SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/dts-v1/;
+
+#include <arm64/rockchip/rk3562.dtsi>
+#include <common/mem.h>
+
+/ {
+	model = "Tronlong TL3562-MiniEVM";
+	compatible = "tronlong,tl3562-minievm", "rockchip,rk3562";
+
+	chosen {
+		zephyr,console = &uart0;
+		zephyr,shell-uart = &uart0;
+		zephyr,sram = &sram0;
+	};
+
+	/* Use a small window of DRAM initialized by the boot firmware. */
+	sram0: memory@4080000 {
+		compatible = "mmio-sram";
+		reg = <0x04080000 DT_SIZE_M(2)>;
+		device_type = "memory";
+	};
+};
+
+&uart0 {
+	clock-frequency = <24000000>;
+	current-speed = <115200>;
+	status = "okay";
+};
