@@ -1,7 +1,9 @@
 # Copyright 2024 Université Gustave Eiffel
 # SPDX-License-Identifier: Apache-2.0
 
-if(CONFIG_SOC_RK3566)
+if(CONFIG_SOC_RK3562)
+  add_subdirectory(rk3562)
+elseif(CONFIG_SOC_RK3566)
   add_subdirectory(rk3566)
 elseif(CONFIG_SOC_RK3568)
   add_subdirectory(rk3568)

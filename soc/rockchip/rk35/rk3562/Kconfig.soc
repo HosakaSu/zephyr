@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+config SOC_RK3562
+	bool
+	select SOC_SERIES_RK35
+
+config SOC
+	default "rk3562" if SOC_RK3562
